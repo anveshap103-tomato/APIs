@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public API Playground — Explore Free APIs</title>
+  <meta name="description" content="An interactive playground to explore free public APIs — fetch random dogs, jokes, user profiles, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <h1>API Playground</h1>
+      </div>
+      <p class="header__tagline">Explore free public APIs — no keys required</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN GRID ===== -->
+  <main class="grid">
+
+    <!-- ── Dog Finder Card ── -->
+    <section class="card card--dog" id="dog-card">
+      <div class="card__header">
+        <span class="card__emoji">🐶</span>
+        <h2 class="card__title">Dog Finder</h2>
+      </div>
+      <div class="card__body" id="dog-body">
+        <p class="card__placeholder">Click the button to fetch a random dog!</p>
+      </div>
+      <div class="card__actions">
+        <button class="btn btn--primary" id="dog-btn">Get Dog</button>
+        <button class="btn btn--secondary hidden" id="dog-copy-btn">Copy Image URL</button>
+      </div>
+    </section>
+
+    <!-- ── Joke Generator Card ── -->
+    <section class="card card--joke" id="joke-card">
+      <div class="card__header">
+        <span class="card__emoji">😂</span>
+        <h2 class="card__title">Joke Generator</h2>
+      </div>
+      <div class="card__body" id="joke-body">
+        <p class="card__placeholder">Ready for a laugh? Hit the button!</p>
+      </div>
+      <div class="card__actions">
+        <button class="btn btn--primary" id="joke-btn">Get Joke</button>
+        <button class="btn btn--secondary hidden" id="joke-next-btn">Next Joke</button>
+      </div>
+    </section>
+
+    <!-- ── Random User Card ── -->
+    <section class="card card--user" id="user-card">
+      <div class="card__header">
+        <span class="card__emoji">👤</span>
+        <h2 class="card__title">Random User Profile</h2>
+      </div>
+      <div class="card__body" id="user-body">
+        <p class="card__placeholder">Discover a random person's profile!</p>
+      </div>
+      <div class="card__actions">
+        <button class="btn btn--primary" id="user-btn">Get User</button>
+      </div>
+    </section>
+
+    <!-- ── Data Explorer Card ── -->
+    <section class="card card--data" id="data-card">
+      <div class="card__header">
+        <span class="card__emoji">📊</span>
+        <h2 class="card__title">Data Explorer</h2>
+      </div>
+      <div class="card__toggle-bar">
+        <button class="toggle-btn active" data-type="posts" id="toggle-posts">Posts</button>
+        <button class="toggle-btn" data-type="comments" id="toggle-comments">Comments</button>
+      </div>
+      <div class="card__body" id="data-body">
+        <p class="card__placeholder">Toggle between posts & comments, then fetch!</p>
+      </div>
+      <div class="card__actions">
+        <button class="btn btn--primary" id="data-btn">Fetch Data</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== TOAST (clipboard feedback) ===== -->
+  <div class="toast hidden" id="toast">Copied to clipboard!</div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Built with ❤️ using free public APIs &bull; No API keys needed</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
